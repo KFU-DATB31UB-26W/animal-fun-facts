@@ -1,0 +1,9 @@
+name: Line length
+on: [push, pull_request]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: No line longer than 80 characters
+        run: "! grep -nE '.{81,}' --include='*.md' -r ."
